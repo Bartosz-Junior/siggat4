@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - SIGGAT4{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-pie-chart text-primary"></i> Visão Geral</h2>
+    <span class="badge bg-secondary p-2 fs-6">Mês Referência: {{ mes_atual }}</span>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-6">
+        <div class="card h-100 p-4 border-start border-4 border-primary">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="text-muted mb-1">Ocorrências Mês</h5>
+                    <h2 class="mb-0 fw-bold">{{ total_ocorrencias }}</h2>
+                </div>
+                <div class="fs-1 text-primary opacity-50">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100 p-4 border-start border-4 border-success">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="text-muted mb-1">Efetivo Cadastrado</h5>
+                    <h2 class="mb-0 fw-bold">{{ total_efetivo }}</h2>
+                </div>
+                <div class="fs-1 text-success opacity-50">
+                    <i class="bi bi-people"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="fw-bold mb-3"><i class="bi bi-trophy text-warning"></i> Top 30 Policiais do Mês</h4>
+<div class="card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-dark table-hover mb-0 align-middle">
+            <thead class="card-header">
+                <tr>
+                    <th scope="col" class="py-3 px-4">Posição</th>
+                    <th scope="col" class="py-3">Matrícula</th>
+                    <th scope="col" class="py-3">Policial</th>
+                    <th scope="col" class="py-3 text-end px-4">Pontuação Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for l in top_30 %}
+                <tr>
+                    <td class="px-4">
+                        {% if forloop.counter == 1 %}
+                        <span class="badge bg-warning text-dark px-2 py-1 fs-6"><i class="bi bi-1-circle-fill"></i> 1º
+                            LUGAR</span>
+                        {% elif forloop.counter == 2 %}
+                        <span class="badge bg-secondary text-dark px-2 py-1 fs-6"><i class="bi bi-2-circle-fill"></i> 2º
+                            LUGAR</span>
+                        {% elif forloop.counter == 3 %}
+                        <span class="badge bg-danger px-2 py-1 fs-6" style="background-color: #cd7f32 !important;"><i
+                                class="bi bi-3-circle-fill"></i> 3º LUGAR</span>
+                        {% else %}
+                        <span class="text-muted">{{ forloop.counter }}º</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ l.policial.matricula }}</td>
+                    <td class="fw-bold">{{ l.policial.patente }} {{ l.policial.nome }}</td>
+                    <td class="text-end px-4">
+                        <h5 class="mb-0 text-success fw-bold">+{{ l.pontos }} pts</h5>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">Ainda não há pontuações registradas neste mês.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

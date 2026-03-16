@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Ocorrências - SIGGAT4{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-shield-lock text-success"></i> Ocorrências Registradas</h2>
+    <a href="{% url 'ocorrencia_create' %}" class="btn btn-success"><i class="bi bi-plus-circle"></i> Lançar
+        Ocorrência</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-dark table-hover mb-0 align-middle">
+            <thead class="card-header">
+                <tr>
+                    <th scope="col" class="py-3 px-4">MIKE (Número)</th>
+                    <th scope="col" class="py-3">Data/Hora</th>
+                    <th scope="col" class="py-3 text-center">Referência (Mês/Ano)</th>
+                    <th scope="col" class="py-3 text-end px-4">Pontuação Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for oc in ocorrencias %}
+                <tr>
+                    <td class="px-4 fw-bold">
+                        <a href="{% url 'ocorrencia_detail' oc.id %}" class="text-success text-decoration-none">
+                            <i class="bi bi-link-45deg"></i> {{ oc.mike }}
+                        </a>
+                    </td>
+                    <td>{{ oc.data_hora|date:"d/m/Y H:i" }}</td>
+                    <td class="text-center"><span class="badge bg-secondary">{{ oc.mes_ano_referencia }}</span></td>
+                    <td class="text-info fw-bold text-end px-4">{{ oc.pontos_totais|floatformat:1 }} pts</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">Nenhuma ocorrência registrada ainda.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

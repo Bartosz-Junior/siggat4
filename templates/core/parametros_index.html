@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Parâmetros - SIGGAT4{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-gear text-secondary"></i> Configurações e Cadastros Base</h2>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <a href="{% url 'policiais_list' %}" class="text-decoration-none">
+            <div class="card h-100 p-4 border-start border-4 border-info">
+                <div class="d-flex align-items-center">
+                    <div class="fs-1 text-info me-4">
+                        <i class="bi bi-person-vcard"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold text-white mb-1">Pecúlio (Policiais)</h4>
+                        <p class="text-muted mb-0">Gerenciar o cadastro de policiais militares e matrículas no sistema.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6">
+        <a href="{% url 'itens_list' %}" class="text-decoration-none">
+            <div class="card h-100 p-4 border-start border-4 border-warning">
+                <div class="d-flex align-items-center">
+                    <div class="fs-1 text-warning me-4">
+                        <i class="bi bi-list-stars"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold text-white mb-1">Itens de Pontuação</h4>
+                        <p class="text-muted mb-0">Gerenciar os possíveis crimes/objetos e seus respectivos valores em
+                            pontos.</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

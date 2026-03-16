@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes da Ocorrência - SIGGAT4{% endblock %}
+
+{% block content %}
+<div class="mb-4 d-flex align-items-center justify-content-between">
+    <div>
+        <a href="{% url 'ocorrencias_list' %}" class="btn btn-sm btn-outline-secondary mb-2"><i
+                class="bi bi-arrow-left"></i> Voltar</a>
+        <h2 class="fw-bold"><i class="bi bi-shield-check text-success"></i> Ocorrência MIKE: <span class="text-white">{{ ocorrencia.mike }}</span></h2>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- 1. Dados Básicos -->
+    <div class="col-12">
+        <div class="card p-4 border-start border-4 border-success">
+            <h5 class="fw-bold mb-3 border-bottom border-secondary pb-2">1. Informações Básicas</h5>
+            <div class="row g-3">
+                <div class="col-md-2">
+                    <label class="text-muted d-block small">MIKE</label>
+                    <span class="fs-5 fw-bold text-white">{{ ocorrencia.mike }}</span>
+                </div>
+                <div class="col-md-3">
+                    <label class="text-muted d-block small">Data e Hora do Fato</label>
+                    <span class="fs-5 fw-bold text-white">{{ ocorrencia.data_hora|date:"d/m/Y H:i" }}</span>
+                </div>
+                <div class="col-md-2">
+                    <label class="text-muted d-block small">Qtd Guarnições</label>
+                    <span class="fs-5 fw-bold text-white">{{ ocorrencia.quantidade_guarnicoes }}</span>
+                </div>
+                <div class="col-md-2">
+                    <label class="text-muted d-block small">Mês Referência</label>
+                    <span class="fs-5 fw-bold text-white"><span class="badge bg-secondary">{{ ocorrencia.mes_ano_referencia }}</span></span>
+                </div>
+                <div class="col-md-2">
+                    <label class="text-muted d-block small">Local de MVI?</label>
+                    {% if ocorrencia.local_mvi %}
+                        <span class="fs-5 fw-bold text-success"><i class="bi bi-check-circle-fill"></i> Sim</span>
+                    {% else %}
+                        <span class="fs-5 fw-bold text-danger"><i class="bi bi-x-circle-fill"></i> Não</span>
+                    {% endif %}
+                </div>
+                <div class="col-md-1">
+                    <label class="text-muted d-block small">Pontuação</label>
+                    <span class="fs-5 fw-bold text-info">{{ ocorrencia.pontos_totais|floatformat:1 }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Efetivo -->
+    <div class="col-md-6">
+        <div class="card p-4 h-100 border-start border-4 border-info">
+            <h5 class="fw-bold mb-3 border-bottom border-secondary pb-2">2. Efetivo Policial</h5>
+            <div class="table-responsive">
+                <table class="table table-dark table-sm align-middle">
+                    <thead>
+                        <tr>
+                            <th>Patente/Nome</th>
+                            <th>Matrícula</th>
+                            <th class="text-center">É Condutor?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for op in ocorrencia.ocorrenciapolicial_set.all %}
+                        <tr>
+                            <td>{{ op.policial.patente }} {{ op.policial.nome }}</td>
+                            <td><span class="text-info font-monospace">{{ op.policial.matricula }}</span></td>
+                            <td class="text-center">
+                                {% if op.is_condutor %}
+                                    <span class="badge bg-success">SIM</span>
+                                {% else %}
+                                    <span class="text-muted">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-3">Nenhum policial vinculado.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Itens e Pontuação -->
+    <div class="col-md-6">
+        <div class="card p-4 h-100 border-start border-4 border-warning">
+            <h5 class="fw-bold mb-3 border-bottom border-secondary pb-2">3. Itens Apreendidos</h5>
+            <div class="table-responsive">
+                <table class="table table-dark table-sm align-middle">
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Qtd</th>
+                            <th>Item/Crime</th>
+                            <th class="text-end">Pontos Base</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for o_item in ocorrencia.itens.all %}
+                        <tr>
+                            <td class="fw-bold text-warning">{{ o_item.quantidade }}x</td>
+                            <td>{{ o_item.item.nome }}</td>
+                            <td class="text-end text-muted">{{ o_item.item.pontos_por_unidade }} pts/un</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-3">Nenhum item adicionado.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

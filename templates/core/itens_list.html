@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Itens de Pontuação - SIGGAT4{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <a href="{% url 'parametros_index' %}" class="btn btn-sm btn-outline-secondary mb-2"><i
+                class="bi bi-arrow-left"></i> Voltar</a>
+        <h2 class="fw-bold"><i class="bi bi-list-stars text-warning"></i> Itens de Pontuação</h2>
+    </div>
+    <!-- Note: Create operation would link to Django admin or custom form -->
+    <a href="/admin/core/itempontuacao/add/" class="btn btn-primary" target="_blank"><i class="bi bi-plus-lg"></i> Novo
+        Item</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-dark table-hover mb-0">
+            <thead class="card-header">
+                <tr>
+                    <th scope="col" class="py-3 px-4">Nome do Item/Crime</th>
+                    <th scope="col" class="py-3">Pontos (por Unidade)</th>
+                    <th scope="col" class="py-3 text-end px-4">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in itens %}
+                <tr>
+                    <td class="px-4 fw-bold text-white">{{ item.nome }}</td>
+                    <td class="text-warning fw-bold">{{ item.pontos_por_unidade }} pts</td>
+                    <td class="text-end px-4">
+                        <a href="/admin/core/itempontuacao/{{ item.id }}/change/" target="_blank"
+                            class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center py-4 text-muted">Nenhum item pré-cadastrado no banco de dados.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
